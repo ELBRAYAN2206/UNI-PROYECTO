@@ -3,32 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EmpleaJoven | Tu primer empleo comienza aquí</title>
-    <!-- Google Fonts para un look moderno -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <!-- Font Awesome para iconos -->
+    <title>EmpleaJoven | Prototipo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-            line-height: 1.5;
-        }
-
-        /* ----- Paleta de colores moderna ----- */
         :root {
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
             --primary-light: #dbeafe;
             --secondary: #7c3aed;
             --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
             --gray-bg: #f1f5f9;
             --card-bg: #ffffff;
             --text-dark: #0f172a;
@@ -36,18 +25,29 @@
             --border-light: #e2e8f0;
             --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
             --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px -10px rgba(0, 0, 0, 0.15);
             --radius-lg: 24px;
             --radius-md: 16px;
             --radius-sm: 12px;
         }
 
-        /* ----- Header / Navegación ----- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVEGACIÓN ===== */
         .navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 1rem 2rem;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-light);
@@ -60,7 +60,7 @@
 
         .logo {
             font-size: 1.8rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.5px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             -webkit-background-clip: text;
@@ -69,6 +69,8 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
+            user-select: none;
         }
 
         .logo i {
@@ -81,34 +83,56 @@
 
         .nav-links {
             display: flex;
-            gap: 1.5rem;
+            gap: 0.5rem;
             align-items: center;
             flex-wrap: wrap;
             list-style: none;
         }
 
-        .nav-links a {
-            text-decoration: none;
+        .nav-links button {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
             font-weight: 500;
             color: var(--text-dark);
-            transition: color 0.2s;
             font-size: 0.95rem;
-            padding: 0.5rem 0;
-            border-bottom: 2px solid transparent;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .nav-links a:hover {
+        .nav-links button:hover {
+            background: var(--gray-bg);
             color: var(--primary);
-            border-bottom-color: var(--primary);
         }
 
-        .nav-links a.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-            font-weight: 600;
+        .nav-links button.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.4);
         }
 
-        /* ----- Hero Section (Página principal) ----- */
+        /* ===== SECCIONES ===== */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            flex: 1;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO ===== */
         .hero {
             display: flex;
             flex-direction: column;
@@ -117,7 +141,6 @@
             text-align: center;
             padding: 5rem 2rem 6rem;
             background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-            border-bottom: 1px solid var(--border-light);
             position: relative;
             overflow: hidden;
         }
@@ -125,11 +148,9 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: -30%;
-            left: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            top: -30%; left: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -137,21 +158,38 @@
         .hero::after {
             content: '';
             position: absolute;
-            bottom: -20%;
-            right: -5%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+            bottom: -20%; right: -5%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
             border-radius: 50%;
             pointer-events: none;
         }
 
+        .hero-badge {
+            background: white;
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge i { color: var(--warning); }
+
         .hero h1 {
             font-size: 3.5rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -1.5px;
-            line-height: 1.2;
-            max-width: 800px;
+            line-height: 1.15;
+            max-width: 850px;
             margin-bottom: 1.25rem;
             color: var(--text-dark);
             position: relative;
@@ -166,9 +204,9 @@
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 620px;
             margin-bottom: 2.5rem;
             position: relative;
             z-index: 1;
@@ -183,6 +221,39 @@
             z-index: 1;
         }
 
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .stat p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* ===== BOTONES ===== */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -202,16 +273,16 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
-            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
         }
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px -8px rgba(37, 99, 235, 0.5);
+            box-shadow: 0 15px 30px -8px rgba(37, 99, 235, 0.6);
         }
 
         .btn-outline {
-            background: transparent;
+            background: white;
             color: var(--primary);
             border: 2px solid var(--primary-light);
         }
@@ -222,10 +293,22 @@
             transform: translateY(-3px);
         }
 
-        /* ----- Sección Buscar empleo ----- */
+        .btn-sm {
+            padding: 0.5rem 1.1rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 4rem;
+            width: 100%;
+        }
+
         .section-title {
             font-size: 2rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.5px;
             margin-bottom: 0.5rem;
             color: var(--text-dark);
@@ -234,13 +317,7 @@
         .section-sub {
             color: var(--text-muted);
             margin-bottom: 2.5rem;
-            font-size: 1.1rem;
-        }
-
-        .jobs-section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem 5rem;
+            font-size: 1.05rem;
         }
 
         .section-header {
@@ -252,21 +329,7 @@
             gap: 1rem;
         }
 
-        .section-header .link {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: gap 0.2s;
-        }
-
-        .section-header .link:hover {
-            gap: 12px;
-        }
-
-        /* Barra de búsqueda moderna */
+        /* ===== BARRA DE BÚSQUEDA ===== */
         .search-bar {
             display: flex;
             background: white;
@@ -274,10 +337,16 @@
             padding: 0.4rem 0.4rem 0.4rem 1.5rem;
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-light);
-            margin-bottom: 2.5rem;
-            max-width: 700px;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
             align-items: center;
             gap: 0.5rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 3px var(--primary-light);
+            border-color: var(--primary);
         }
 
         .search-bar i {
@@ -295,9 +364,7 @@
             background: transparent;
         }
 
-        .search-bar input::placeholder {
-            color: #94a3b8;
-        }
+        .search-bar input::placeholder { color: #94a3b8; }
 
         .search-bar button {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -313,14 +380,44 @@
             white-space: nowrap;
         }
 
-        .search-bar button:hover {
-            opacity: 0.9;
+        .search-bar button:hover { opacity: 0.9; }
+
+        /* Filtros rápidos */
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
         }
 
-        /* Grid de tarjetas de empleo */
+        .filter-chip {
+            background: white;
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* ===== GRID DE TARJETAS ===== */
         .jobs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
             gap: 1.5rem;
         }
 
@@ -334,6 +431,7 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            position: relative;
         }
 
         .job-card:hover {
@@ -349,8 +447,7 @@
         }
 
         .company-logo {
-            width: 52px;
-            height: 52px;
+            width: 52px; height: 52px;
             background: linear-gradient(135deg, var(--primary-light), #ede9fe);
             border-radius: 14px;
             display: flex;
@@ -362,7 +459,7 @@
         }
 
         .job-title {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: var(--text-dark);
             line-height: 1.3;
@@ -378,35 +475,29 @@
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin: 0.25rem 0;
         }
 
         .tag {
             background: var(--gray-bg);
             padding: 0.3rem 0.9rem;
             border-radius: 30px;
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.78rem;
+            font-weight: 600;
             color: var(--text-muted);
         }
 
-        .tag.blue {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-        }
+        .tag.blue { background: var(--primary-light); color: var(--primary-dark); }
+        .tag.green { background: #d1fae5; color: #065f46; }
+        .tag.purple { background: #ede9fe; color: #5b21b6; }
 
         .job-details {
             display: flex;
             gap: 1rem;
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-top: 0.25rem;
         }
 
-        .job-details i {
-            margin-right: 4px;
-            color: var(--primary);
-        }
+        .job-details i { margin-right: 4px; color: var(--primary); }
 
         .job-footer {
             display: flex;
@@ -446,25 +537,411 @@
             background: var(--primary);
             border-color: var(--primary);
             color: white;
-            transform: scale(1.02);
         }
 
-        /* ----- Footer (simple) ----- */
+        .btn-apply.applied {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+            cursor: default;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--border-light);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== CAPACITACIÓN ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .course-cover {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
+        }
+
+        .cover-1 { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+        .cover-2 { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+        .cover-3 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .cover-4 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+        .cover-5 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+        .cover-6 { background: linear-gradient(135deg, #0f172a, #475569); }
+
+        .course-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .course-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .course-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .course-meta i { color: var(--primary); margin-right: 4px; }
+
+        /* Progress */
+        .progress {
+            height: 6px;
+            background: var(--gray-bg);
+            border-radius: 40px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 40px;
+            transition: width 0.6s ease;
+        }
+
+        /* ===== MI PERFIL ===== */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 25px -8px rgba(37, 99, 235, 0.5);
+        }
+
+        .profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-role {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-completeness {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .profile-completeness-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-form {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: white;
+            transition: all 0.2s;
+            outline: none;
+            color: var(--text-dark);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        /* ===== MIS POSTULACIONES ===== */
+        .applications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .application-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: all 0.2s;
+            flex-wrap: wrap;
+        }
+
+        .application-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .application-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .application-info h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .application-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status {
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .status.pending { background: #fef3c7; color: #92400e; }
+        .status.review { background: var(--primary-light); color: var(--primary-dark); }
+        .status.interview { background: #ede9fe; color: #5b21b6; }
+        .status.rejected { background: #fee2e2; color: #991b1b; }
+        .status.accepted { background: #d1fae5; color: #065f46; }
+
+        .applications-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .summary-card h4 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .summary-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            z-index: 1000;
+            transform: translateY(150%);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 90vw;
+        }
+
+        .toast.show { transform: translateY(0); }
+
+        .toast i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        /* ===== FOOTER ===== */
         .footer {
             text-align: center;
-            padding: 2rem;
+            padding: 2.5rem 1.5rem;
             border-top: 1px solid var(--border-light);
             color: var(--text-muted);
             font-size: 0.9rem;
             background: white;
+            margin-top: auto;
         }
 
-        .footer i {
-            color: #ef4444;
-            margin: 0 4px;
+        .footer p { margin: 0.3rem 0; }
+
+        .footer strong {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
         }
 
-        /* ----- Responsive ----- */
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .profile-layout { grid-template-columns: 1fr; }
+            .profile-card { position: static; }
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 padding: 1rem;
@@ -474,24 +951,22 @@
 
             .nav-links {
                 justify-content: center;
-                gap: 1rem;
+                gap: 0.25rem;
             }
 
-            .hero h1 {
-                font-size: 2.4rem;
+            .nav-links button {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.75rem;
             }
 
-            .hero p {
-                font-size: 1.05rem;
-            }
+            .hero { padding: 3rem 1.25rem 4rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
 
-            .hero {
-                padding: 3rem 1.25rem 4rem;
-            }
+            .hero-stats { gap: 1.5rem; }
+            .stat h3 { font-size: 1.6rem; }
 
-            .jobs-section {
-                padding: 2.5rem 1.25rem;
-            }
+            .container { padding: 2.5rem 1.25rem; }
 
             .search-bar {
                 flex-direction: column;
@@ -511,42 +986,23 @@
                 box-shadow: var(--shadow-sm);
             }
 
-            .search-bar button {
-                width: 100%;
-                padding: 1rem;
-            }
+            .search-bar button { width: 100%; }
+            .search-bar i { display: none; }
 
-            .search-bar i {
-                display: none;
-            }
+            .section-header { flex-direction: column; align-items: flex-start; }
 
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+            .form-grid { grid-template-columns: 1fr; }
+
+            .toast { left: 1rem; right: 1rem; bottom: 1rem; }
         }
 
         @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .logo {
-                font-size: 1.5rem;
-            }
-
-            .nav-links a {
-                font-size: 0.85rem;
-            }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons .btn { width: 100%; }
+            .logo { font-size: 1.4rem; }
+            .logo i { font-size: 1.6rem; }
+            .application-item { padding: 1.15rem; }
         }
     </style>
 </head>
@@ -554,193 +1010,590 @@
 
     <!-- ===== NAVEGACIÓN ===== -->
     <header class="navbar">
-        <div class="logo">
+        <div class="logo" onclick="showSection('inicio')">
             <i class="fas fa-briefcase"></i> EmpleaJoven
         </div>
-        <ul class="nav-links">
-            <li><a href="#" class="active">Inicio</a></li>
-            <li><a href="#">Buscar empleo</a></li>
-            <li><a href="#">Capacitación</a></li>
-            <li><a href="#">Mi perfil</a></li>
-            <li><a href="#">Mis postulaciones</a></li>
-        </ul>
+        <nav class="nav-links" id="navLinks">
+            <button class="active" data-section="inicio"><i class="fas fa-home"></i> Inicio</button>
+            <button data-section="buscar"><i class="fas fa-search"></i> Buscar empleo</button>
+            <button data-section="capacitacion"><i class="fas fa-graduation-cap"></i> Capacitación</button>
+            <button data-section="perfil"><i class="fas fa-user"></i> Mi perfil</button>
+            <button data-section="postulaciones"><i class="fas fa-file-alt"></i> Mis postulaciones</button>
+        </nav>
     </header>
 
-    <!-- ===== HERO / PÁGINA PRINCIPAL ===== -->
-    <section class="hero">
-        <h1>Tu primer empleo <span>comienza aquí</span></h1>
-        <p>Encuentra oportunidades, mejora tu perfil profesional y prepárate para alcanzar tus objetivos laborales.</p>
-        <div class="hero-buttons">
-            <a href="#" class="btn btn-primary"><i class="fas fa-search"></i> Buscar oportunidades</a>
-            <a href="#" class="btn btn-outline"><i class="fas fa-user-plus"></i> Crear mi perfil</a>
+    <!-- ===== SECCIÓN INICIO ===== -->
+    <section id="inicio" class="section active">
+        <div class="hero">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> +1.200 ofertas activas para jóvenes
+            </div>
+            <h1>Tu primer empleo <span>comienza aquí</span></h1>
+            <p>Encuentra oportunidades, mejora tu perfil profesional y prepárate para alcanzar tus objetivos laborales.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('buscar')">
+                    <i class="fas fa-search"></i> Buscar oportunidades
+                </button>
+                <button class="btn btn-outline" onclick="showSection('perfil')">
+                    <i class="fas fa-user-plus"></i> Crear mi perfil
+                </button>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>1.200+</h3>
+                    <p>Ofertas activas</p>
+                </div>
+                <div class="stat">
+                    <h3>850+</h3>
+                    <p>Empresas aliadas</p>
+                </div>
+                <div class="stat">
+                    <h3>12.000+</h3>
+                    <p>Jóvenes contratados</p>
+                </div>
+                <div class="stat">
+                    <h3>4.9★</h3>
+                    <p>Satisfacción</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventajas -->
+        <div class="container">
+            <h2 class="section-title">¿Por qué EmpleaJoven?</h2>
+            <p class="section-sub">Diseñado para quienes buscan su primera oportunidad laboral.</p>
+            <div class="jobs-grid">
+                <div class="job-card" style="align-items:center; text-align:center;">
+                    <div class="company-logo" style="width:64px;height:64px;font-size:1.8rem;"><i class="fas fa-rocket"></i></div>
+                    <div class="job-title">Ofertas sin experiencia</div>
+                    <p class="course-desc">Empresas que apuestan por talento joven y ganas de aprender.</p>
+                </div>
+                <div class="job-card" style="align-items:center; text-align:center;">
+                    <div class="company-logo" style="width:64px;height:64px;font-size:1.8rem;background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="job-title">Capacitación gratuita</div>
+                    <p class="course-desc">Cursos cortos para potenciar tus habilidades blandas y técnicas.</p>
+                </div>
+                <div class="job-card" style="align-items:center; text-align:center;">
+                    <div class="company-logo" style="width:64px;height:64px;font-size:1.8rem;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;"><i class="fas fa-user-tie"></i></div>
+                    <div class="job-title">Perfil profesional</div>
+                    <p class="course-desc">Crea un perfil atractivo y postúlate en un solo clic.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ===== SECCIÓN BUSCAR EMPLEO ===== -->
-    <section class="jobs-section">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">Buscar empleo</h2>
-                <p class="section-sub">Ofertas pensadas para ti, sin experiencia previa o con prácticas.</p>
+    <section id="buscar" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Buscar empleo</h2>
+                    <p class="section-sub">Ofertas pensadas para ti, sin experiencia previa o con prácticas.</p>
+                </div>
             </div>
-            <a href="#" class="link">Ver todas las ofertas <i class="fas fa-arrow-right"></i></a>
+
+            <!-- Barra de búsqueda -->
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cargo, empresa o palabra clave..." oninput="filterJobs()">
+                <button onclick="filterJobs()"><i class="fas fa-sliders-h" style="margin-right:6px;"></i> Filtrar</button>
+            </div>
+
+            <!-- Chips de filtro -->
+            <div class="filters" id="filters">
+                <button class="filter-chip active" data-filter="all">Todas</button>
+                <button class="filter-chip" data-filter="Tiempo completo">Tiempo completo</button>
+                <button class="filter-chip" data-filter="Medio tiempo">Medio tiempo</button>
+                <button class="filter-chip" data-filter="Prácticas">Prácticas</button>
+                <button class="filter-chip" data-filter="Freelance">Freelance</button>
+                <button class="filter-chip" data-filter="Remoto">Remoto</button>
+            </div>
+
+            <!-- Grid de empleos -->
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Las tarjetas se generan con JS -->
+            </div>
         </div>
+    </section>
 
-        <!-- Barra de búsqueda moderna -->
-        <div class="search-bar">
-            <i class="fas fa-search"></i>
-            <input type="text" placeholder="Cargo, empresa o palabra clave...">
-            <button><i class="fas fa-sliders-h" style="margin-right: 6px;"></i> Filtrar</button>
+    <!-- ===== SECCIÓN CAPACITACIÓN ===== -->
+    <section id="capacitacion" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Capacitación</h2>
+                    <p class="section-sub">Cursos gratuitos para prepararte antes de tu primera entrevista.</p>
+                </div>
+            </div>
+
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-cover cover-1"><i class="fas fa-comments"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Habilidades blandas</span>
+                        <h3 class="course-title">Comunicación efectiva en el trabajo</h3>
+                        <p class="course-desc">Aprende a expresarte con claridad y confianza en entornos laborales.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 65%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 4h</span>
+                            <span><i class="fas fa-signal"></i> 65% completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-cover cover-2"><i class="fas fa-file-alt"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Empleabilidad</span>
+                        <h3 class="course-title">Cómo crear tu hoja de vida</h3>
+                        <p class="course-desc">Estructura tu CV para destacar incluso sin experiencia previa.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 100%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 2h</span>
+                            <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-cover cover-3"><i class="fas fa-user-tie"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Entrevistas</span>
+                        <h3 class="course-title">Prepárate para la entrevista</h3>
+                        <p class="course-desc">Preguntas frecuentes, lenguaje corporal y cómo responder con seguridad.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 30%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3h</span>
+                            <span><i class="fas fa-signal"></i> 30% completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-cover cover-4"><i class="fas fa-laptop-code"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Tecnología</span>
+                        <h3 class="course-title">Excel básico para el trabajo</h3>
+                        <p class="course-desc">Fórmulas, tablas y gráficos esenciales para cualquier empleo administrativo.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 0%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 6h</span>
+                            <span><i class="fas fa-signal"></i> No iniciado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-cover cover-5"><i class="fas fa-bullhorn"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Marketing</span>
+                        <h3 class="course-title">Marketing digital desde cero</h3>
+                        <p class="course-desc">Redes sociales, contenido y métricas para empezar en el mundo digital.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 45%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 8h</span>
+                            <span><i class="fas fa-signal"></i> 45% completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-cover cover-6"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="course-body">
+                        <span class="course-category">Finanzas</span>
+                        <h3 class="course-title">Finanzas personales para jóvenes</h3>
+                        <p class="course-desc">Aprende a administrar tu primer salario y ahorrar con propósito.</p>
+                        <div class="progress"><div class="progress-bar" style="width: 0%;"></div></div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3h</span>
+                            <span><i class="fas fa-signal"></i> No iniciado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Grid de tarjetas de empleo -->
-        <div class="jobs-grid">
+    <!-- ===== SECCIÓN MI PERFIL ===== -->
+    <section id="perfil" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Mi perfil</h2>
+                    <p class="section-sub">Completa tu información para que las empresas te encuentren.</p>
+                </div>
+            </div>
 
-            <!-- Tarjeta 1 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-laptop-code"></i></div>
-                    <div>
-                        <div class="job-title">Desarrollador Web Junior</div>
-                        <div class="company-name">TechNova · Remoto</div>
+            <div class="profile-layout">
+                <!-- Tarjeta de perfil -->
+                <aside class="profile-card">
+                    <div class="avatar" id="avatarInitials">BM</div>
+                    <h3 class="profile-name" id="profileNameDisplay">Brayan Méndez</h3>
+                    <p class="profile-role" id="profileRoleDisplay">Desarrollador Web Junior</p>
+                    <div class="profile-skills">
+                        <span class="tag blue">HTML</span>
+                        <span class="tag purple">CSS</span>
+                        <span class="tag green">JavaScript</span>
+                        <span class="tag">Trabajo en equipo</span>
                     </div>
-                </div>
-                <div class="job-tags">
-                    <span class="tag blue">Tiempo completo</span>
-                    <span class="tag">Sin experiencia</span>
-                </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Colombia</span>
-                    <span><i class="fas fa-clock"></i> Hace 2 días</span>
-                </div>
-                <div class="job-footer">
-                    <div class="salary">$2.500.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
-                </div>
-            </article>
 
-            <!-- Tarjeta 2 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-chart-line"></i></div>
-                    <div>
-                        <div class="job-title">Asistente de Marketing Digital</div>
-                        <div class="company-name">GrowthLab · Híbrido</div>
+                    <div class="profile-completeness">
+                        <div class="profile-completeness-label">
+                            <span>Perfil completado</span>
+                            <span id="completenessLabel">85%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" id="completenessBar" style="width: 85%;"></div>
+                        </div>
                     </div>
-                </div>
-                <div class="job-tags">
-                    <span class="tag blue">Medio tiempo</span>
-                    <span class="tag">Prácticas</span>
-                </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Bogotá</span>
-                    <span><i class="fas fa-clock"></i> Hace 1 día</span>
-                </div>
-                <div class="job-footer">
-                    <div class="salary">$1.800.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
-                </div>
-            </article>
+                </aside>
 
-            <!-- Tarjeta 3 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-headset"></i></div>
-                    <div>
-                        <div class="job-title">Representante de Servicio al Cliente</div>
-                        <div class="company-name">Connecta · Presencial</div>
+                <!-- Formulario de perfil -->
+                <form class="profile-form" onsubmit="saveProfile(event)">
+                    <h3 style="font-size:1.2rem; font-weight:700;">Información personal</h3>
+                    <p style="color: var(--text-muted); font-size:0.9rem;">Estos datos serán visibles para las empresas aliadas.</p>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" value="Brayan Méndez" oninput="updateCompleteness()">
+                        </div>
+                        <div class="form-group">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" value="brayan@example.com" oninput="updateCompleteness()">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="+57 300 000 0000" oninput="updateCompleteness()">
+                        </div>
+                        <div class="form-group">
+                            <label for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" value="Bogotá" oninput="updateCompleteness()">
+                        </div>
+                        <div class="form-group full">
+                            <label for="cargo">Cargo o perfil profesional</label>
+                            <input type="text" id="cargo" value="Desarrollador Web Junior" oninput="updateCompleteness()">
+                        </div>
+                        <div class="form-group full">
+                            <label for="descripcion">Sobre mí</label>
+                            <textarea id="descripcion" placeholder="Cuéntales a las empresas un poco sobre ti..." oninput="updateCompleteness()">Estudiante apasionado por la tecnología, con ganas de aprender y aportar en equipos de desarrollo.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="formacion">Formación académica</label>
+                            <select id="formacion" onchange="updateCompleteness()">
+                                <option>Bachiller</option>
+                                <option selected>Técnico / Tecnólogo</option>
+                                <option>Universitario</option>
+                                <option>Posgrado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experiencia">Años de experiencia</label>
+                            <select id="experiencia" onchange="updateCompleteness()">
+                                <option selected>Sin experiencia</option>
+                                <option>Menos de 1 año</option>
+                                <option>1 - 3 años</option>
+                                <option>Más de 3 años</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-                <div class="job-tags">
-                    <span class="tag blue">Tiempo completo</span>
-                    <span class="tag">Turnos rotativos</span>
-                </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Medellín</span>
-                    <span><i class="fas fa-clock"></i> Hace 3 días</span>
-                </div>
-                <div class="job-footer">
-                    <div class="salary">$2.000.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
-                </div>
-            </article>
 
-            <!-- Tarjeta 4 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-paint-brush"></i></div>
-                    <div>
-                        <div class="job-title">Diseñador Gráfico Junior</div>
-                        <div class="company-name">Creativa Studio · Remoto</div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Cambios descartados', 'fa-undo')">
+                            <i class="fas fa-undo"></i> Descartar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fas fa-save"></i> Guardar perfil
+                        </button>
                     </div>
-                </div>
-                <div class="job-tags">
-                    <span class="tag blue">Freelance</span>
-                    <span class="tag">Portafolio</span>
-                </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Remoto</span>
-                    <span><i class="fas fa-clock"></i> Hace 5 horas</span>
-                </div>
-                <div class="job-footer">
-                    <div class="salary">$1.500.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
-                </div>
-            </article>
+                </form>
+            </div>
+        </div>
+    </section>
 
-            <!-- Tarjeta 5 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-database"></i></div>
-                    <div>
-                        <div class="job-title">Auxiliar de Datos</div>
-                        <div class="company-name">DataBridge · Híbrido</div>
-                    </div>
+    <!-- ===== SECCIÓN MIS POSTULACIONES ===== -->
+    <section id="postulaciones" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Mis postulaciones</h2>
+                    <p class="section-sub">Aquí puedes hacer seguimiento al estado de tus aplicaciones.</p>
                 </div>
-                <div class="job-tags">
-                    <span class="tag blue">Tiempo completo</span>
-                    <span class="tag">Excel</span>
-                </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Cali</span>
-                    <span><i class="fas fa-clock"></i> Hace 4 días</span>
-                </div>
-                <div class="job-footer">
-                    <div class="salary">$2.200.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
-                </div>
-            </article>
+            </div>
 
-            <!-- Tarjeta 6 -->
-            <article class="job-card">
-                <div class="job-card-header">
-                    <div class="company-logo"><i class="fas fa-camera"></i></div>
-                    <div>
-                        <div class="job-title">Asistente de Producción Audiovisual</div>
-                        <div class="company-name">MediaPro · Presencial</div>
-                    </div>
+            <div class="applications-summary">
+                <div class="summary-card">
+                    <h4 id="totalApps">0</h4>
+                    <p>Total postulaciones</p>
                 </div>
-                <div class="job-tags">
-                    <span class="tag blue">Prácticas</span>
-                    <span class="tag">Creatividad</span>
+                <div class="summary-card">
+                    <h4 id="pendingApps">0</h4>
+                    <p>En revisión</p>
                 </div>
-                <div class="job-details">
-                    <span><i class="fas fa-map-marker-alt"></i> Barranquilla</span>
-                    <span><i class="fas fa-clock"></i> Hace 6 días</span>
+                <div class="summary-card">
+                    <h4 id="interviewApps">0</h4>
+                    <p>Entrevistas</p>
                 </div>
-                <div class="job-footer">
-                    <div class="salary">$1.200.000 <small>/ mes</small></div>
-                    <button class="btn-apply">Postularme</button>
+                <div class="summary-card">
+                    <h4 id="acceptedApps">0</h4>
+                    <p>Aceptadas</p>
                 </div>
-            </article>
+            </div>
 
+            <div class="applications-list" id="applicationsList">
+                <!-- Se genera con JS -->
+            </div>
         </div>
     </section>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
-        <p>Hecho con <i class="fas fa-heart"></i> para jóvenes que buscan su primera oportunidad · EmpleaJoven 2025</p>
+        <p><strong>EmpleaJoven</strong> · 2026 · Prototipo</p>
+        <p>Desarrollado por <strong>Brayan Méndez</strong> · Materia de Espíritu Emprendedor</p>
     </footer>
 
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Acción realizada</span>
+    </div>
+
+    <script>
+        /* ============================================================
+           DATOS
+        ============================================================ */
+        const jobsData = [
+            { id: 1, title: "Desarrollador Web Junior", company: "TechNova", location: "Remoto", time: "Hace 2 días", salary: 2500000, tags: ["Tiempo completo", "Sin experiencia"], icon: "fa-laptop-code", modalidad: "Remoto" },
+            { id: 2, title: "Asistente de Marketing Digital", company: "GrowthLab", location: "Bogotá", time: "Hace 1 día", salary: 1800000, tags: ["Medio tiempo", "Prácticas"], icon: "fa-chart-line", modalidad: "Híbrido" },
+            { id: 3, title: "Representante de Servicio al Cliente", company: "Connecta", location: "Medellín", time: "Hace 3 días", salary: 2000000, tags: ["Tiempo completo"], icon: "fa-headset", modalidad: "Presencial" },
+            { id: 4, title: "Diseñador Gráfico Junior", company: "Creativa Studio", location: "Remoto", time: "Hace 5 horas", salary: 1500000, tags: ["Freelance"], icon: "fa-paint-brush", modalidad: "Remoto" },
+            { id: 5, title: "Auxiliar de Datos", company: "DataBridge", location: "Cali", time: "Hace 4 días", salary: 2200000, tags: ["Tiempo completo"], icon: "fa-database", modalidad: "Híbrido" },
+            { id: 6, title: "Asistente de Producción Audiovisual", company: "MediaPro", location: "Barranquilla", time: "Hace 6 días", salary: 1200000, tags: ["Prácticas"], icon: "fa-camera", modalidad: "Presencial" },
+            { id: 7, title: "Community Manager Junior", company: "BrandBoost", location: "Remoto", time: "Hace 8 horas", salary: 1700000, tags: ["Medio tiempo", "Remoto"], icon: "fa-bullhorn", modalidad: "Remoto" },
+            { id: 8, title: "Auxiliar Contable", company: "FinanSys", location: "Bogotá", time: "Hace 2 días", salary: 1900000, tags: ["Tiempo completo"], icon: "fa-calculator", modalidad: "Presencial" }
+        ];
+
+        const applicationsData = [
+            { id: 1, jobTitle: "Desarrollador Web Junior", company: "TechNova", date: "10 de marzo, 2026", status: "review", statusLabel: "En revisión" },
+            { id: 2, jobTitle: "Asistente de Marketing Digital", company: "GrowthLab", date: "6 de marzo, 2026", status: "interview", statusLabel: "Entrevista" },
+            { id: 3, jobTitle: "Diseñador Gráfico Junior", company: "Creativa Studio", date: "28 de febrero, 2026", status: "accepted", statusLabel: "Aceptada" },
+            { id: 4, jobTitle: "Auxiliar de Datos", company: "DataBridge", date: "20 de febrero, 2026", status: "rejected", statusLabel: "No seleccionado" }
+        ];
+
+        let appliedJobs = new Set([1, 2, 3, 4]);
+        let currentFilter = 'all';
+
+        /* ============================================================
+           NAVEGACIÓN ENTRE SECCIONES
+        ============================================================ */
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('#navLinks button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.section === sectionId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('#navLinks button').forEach(btn => {
+            btn.addEventListener('click', () => showSection(btn.dataset.section));
+        });
+
+        /* ============================================================
+           RENDERIZAR TARJETAS DE EMPLEO
+        ============================================================ */
+        function formatSalary(n) {
+            return '$' + n.toLocaleString('es-CO');
+        }
+
+        function renderJobs(list) {
+            const grid = document.getElementById('jobsGrid');
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search-minus"></i>
+                        <h3>No se encontraron ofertas</h3>
+                        <p>Intenta con otra palabra clave o cambia los filtros.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(job => {
+                const isApplied = appliedJobs.has(job.id);
+                return `
+                <article class="job-card">
+                    <div class="job-card-header">
+                        <div class="company-logo"><i class="fas ${job.icon}"></i></div>
+                        <div>
+                            <div class="job-title">${job.title}</div>
+                            <div class="company-name">${job.company} · ${job.modalidad}</div>
+                        </div>
+                    </div>
+                    <div class="job-tags">
+                        ${job.tags.map(t => `<span class="tag ${t.includes('Tiempo') || t.includes('Medio') || t.includes('Prácticas') ? 'blue' : ''}">${t}</span>`).join('')}
+                    </div>
+                    <div class="job-details">
+                        <span><i class="fas fa-map-marker-alt"></i> ${job.location}</span>
+                        <span><i class="fas fa-clock"></i> ${job.time}</span>
+                    </div>
+                    <div class="job-footer">
+                        <div class="salary">${formatSalary(job.salary)} <small>/ mes</small></div>
+                        <button class="btn-apply ${isApplied ? 'applied' : ''}"
+                                onclick="applyJob(${job.id}, '${job.title.replace(/'/g, "\\'")}', '${job.company}')">
+                            ${isApplied ? '<i class="fas fa-check"></i> Postulado' : 'Postularme'}
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        /* ============================================================
+           FILTROS Y BÚSQUEDA
+        ============================================================ */
+        function filterJobs() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = jobsData.filter(job => {
+                const matchesQuery = !query ||
+                    job.title.toLowerCase().includes(query) ||
+                    job.company.toLowerCase().includes(query) ||
+                    job.location.toLowerCase().includes(query) ||
+                    job.tags.some(t => t.toLowerCase().includes(query));
+
+                const matchesFilter = currentFilter === 'all' ||
+                    job.tags.includes(currentFilter) ||
+                    job.modalidad === currentFilter;
+
+                return matchesQuery && matchesFilter;
+            });
+
+            renderJobs(filtered);
+        }
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentFilter = chip.dataset.filter;
+                filterJobs();
+            });
+        });
+
+        /* ============================================================
+           POSTULARSE
+        ============================================================ */
+        function applyJob(id, title, company) {
+            if (appliedJobs.has(id)) return;
+
+            appliedJobs.add(id);
+
+            // Añadir a postulaciones
+            applicationsData.unshift({
+                id: Date.now(),
+                jobTitle: title,
+                company: company,
+                date: new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }),
+                status: 'review',
+                statusLabel: 'En revisión'
+            });
+
+            filterJobs();
+            renderApplications();
+            showToast(`Te postulaste a "${title}"`, 'fa-check-circle');
+        }
+
+        /* ============================================================
+           RENDERIZAR POSTULACIONES
+        ============================================================ */
+        function renderApplications() {
+            const list = document.getElementById('applicationsList');
+
+            if (applicationsData.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Aún no tienes postulaciones</h3>
+                        <p>Explora las ofertas y postúlate a la que más te guste.</p>
+                    </div>`;
+            } else {
+                list.innerHTML = applicationsData.map(app => `
+                    <div class="application-item">
+                        <div class="company-logo" style="width:48px;height:48px;font-size:1.3rem;">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="application-info">
+                            <h4>${app.jobTitle}</h4>
+                            <p>${app.company} · Postulado el ${app.date}</p>
+                        </div>
+                        <span class="status ${app.status}">
+                            <i class="fas fa-circle" style="font-size:0.5rem;"></i> ${app.statusLabel}
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            // Actualizar resumen
+            document.getElementById('totalApps').textContent = applicationsData.length;
+            document.getElementById('pendingApps').textContent = applicationsData.filter(a => a.status === 'review').length;
+            document.getElementById('interviewApps').textContent = applicationsData.filter(a => a.status === 'interview').length;
+            document.getElementById('acceptedApps').textContent = applicationsData.filter(a => a.status === 'accepted').length;
+        }
+
+        /* ============================================================
+           PERFIL
+        ============================================================ */
+        function updateCompleteness() {
+            const fields = ['nombre', 'correo', 'telefono', 'ciudad', 'cargo', 'descripcion'];
+            let filled = 0;
+
+            fields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value.trim()) filled++;
+            });
+
+            const percent = Math.round((filled / fields.length) * 100);
+            document.getElementById('completenessBar').style.width = percent + '%';
+            document.getElementById('completenessLabel').textContent = percent + '%';
+
+            // Actualizar vista previa
+            const nombre = document.getElementById('nombre').value.trim() || 'Sin nombre';
+            const cargo = document.getElementById('cargo').value.trim() || 'Sin cargo';
+            document.getElementById('profileNameDisplay').textContent = nombre;
+            document.getElementById('profileRoleDisplay').textContent = cargo;
+
+            const initials = nombre.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+            document.getElementById('avatarInitials').textContent = initials || '?';
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            updateCompleteness();
+            showToast('Perfil guardado correctamente', 'fa-save');
+        }
+
+        /* ============================================================
+           TOAST
+        ============================================================ */
+        let toastTimer;
+        function showToast(message, icon = 'fa-check-circle') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.querySelector('i').className = 'fas ' + icon;
+            toast.classList.add('show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        /* ============================================================
+           INICIALIZACIÓN
+        ============================================================ */
+        renderJobs(jobsData);
+        renderApplications();
+        updateCompleteness();
+    </script>
 </body>
 </html>
