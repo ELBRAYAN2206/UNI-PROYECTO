@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpleaJoven | Tu primer empleo comienza aquí</title>
+    <!-- Google Fonts para un look moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* ----- Paleta de colores moderna ----- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --gray-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        /* ----- Header / Navegación ----- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.2s;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ----- Hero Section (Página principal) ----- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 2rem 6rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-bottom: 1.25rem;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -8px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ----- Sección Buscar empleo ----- */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .jobs-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem 5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header .link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+
+        .section-header .link:hover {
+            gap: 12px;
+        }
+
+        /* Barra de búsqueda moderna */
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-bar i {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 0.7rem 0;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+        }
+
+        .search-bar input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .search-bar button:hover {
+            opacity: 0.9;
+        }
+
+        /* Grid de tarjetas de empleo */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .job-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+
+        .job-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .company-logo {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--primary-light), #ede9fe);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .company-name {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.25rem 0;
+        }
+
+        .tag {
+            background: var(--gray-bg);
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .tag.blue {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .job-details {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .job-details i {
+            margin-right: 4px;
+            color: var(--primary);
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .salary {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .salary small {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .btn-apply {
+            background: white;
+            border: 2px solid var(--primary-light);
+            color: var(--primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-apply:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* ----- Footer (simple) ----- */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .footer i {
+            color: #ef4444;
+            margin: 0 4px;
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .hero {
+                padding: 3rem 1.25rem 4rem;
+            }
+
+            .jobs-section {
+                padding: 2.5rem 1.25rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                background: transparent;
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                gap: 0.75rem;
+            }
+
+            .search-bar input {
+                background: white;
+                width: 100%;
+                padding: 1rem 1.5rem;
+                border-radius: 50px;
+                border: 1px solid var(--border-light);
+                box-shadow: var(--shadow-sm);
+            }
+
+            .search-bar button {
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .search-bar i {
+                display: none;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-briefcase"></i> EmpleaJoven
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Inicio</a></li>
+            <li><a href="#">Buscar empleo</a></li>
+            <li><a href="#">Capacitación</a></li>
+            <li><a href="#">Mi perfil</a></li>
+            <li><a href="#">Mis postulaciones</a></li>
+        </ul>
+    </header>
+
+    <!-- ===== HERO / PÁGINA PRINCIPAL ===== -->
+    <section class="hero">
+        <h1>Tu primer empleo <span>comienza aquí</span></h1>
+        <p>Encuentra oportunidades, mejora tu perfil profesional y prepárate para alcanzar tus objetivos laborales.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn btn-primary"><i class="fas fa-search"></i> Buscar oportunidades</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-user-plus"></i> Crear mi perfil</a>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN BUSCAR EMPLEO ===== -->
+    <section class="jobs-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Buscar empleo</h2>
+                <p class="section-sub">Ofertas pensadas para ti, sin experiencia previa o con prácticas.</p>
+            </div>
+            <a href="#" class="link">Ver todas las ofertas <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Barra de búsqueda moderna -->
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Cargo, empresa o palabra clave...">
+            <button><i class="fas fa-sliders-h" style="margin-right: 6px;"></i> Filtrar</button>
+        </div>
+
+        <!-- Grid de tarjetas de empleo -->
+        <div class="jobs-grid">
+
+            <!-- Tarjeta 1 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-laptop-code"></i></div>
+                    <div>
+                        <div class="job-title">Desarrollador Web Junior</div>
+                        <div class="company-name">TechNova · Remoto</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Tiempo completo</span>
+                    <span class="tag">Sin experiencia</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Colombia</span>
+                    <span><i class="fas fa-clock"></i> Hace 2 días</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$2.500.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <div class="job-title">Asistente de Marketing Digital</div>
+                        <div class="company-name">GrowthLab · Híbrido</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Medio tiempo</span>
+                    <span class="tag">Prácticas</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Bogotá</span>
+                    <span><i class="fas fa-clock"></i> Hace 1 día</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$1.800.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-headset"></i></div>
+                    <div>
+                        <div class="job-title">Representante de Servicio al Cliente</div>
+                        <div class="company-name">Connecta · Presencial</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Tiempo completo</span>
+                    <span class="tag">Turnos rotativos</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Medellín</span>
+                    <span><i class="fas fa-clock"></i> Hace 3 días</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$2.000.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 4 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-paint-brush"></i></div>
+                    <div>
+                        <div class="job-title">Diseñador Gráfico Junior</div>
+                        <div class="company-name">Creativa Studio · Remoto</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Freelance</span>
+                    <span class="tag">Portafolio</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Remoto</span>
+                    <span><i class="fas fa-clock"></i> Hace 5 horas</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$1.500.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 5 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-database"></i></div>
+                    <div>
+                        <div class="job-title">Auxiliar de Datos</div>
+                        <div class="company-name">DataBridge · Híbrido</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Tiempo completo</span>
+                    <span class="tag">Excel</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Cali</span>
+                    <span><i class="fas fa-clock"></i> Hace 4 días</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$2.200.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 6 -->
+            <article class="job-card">
+                <div class="job-card-header">
+                    <div class="company-logo"><i class="fas fa-camera"></i></div>
+                    <div>
+                        <div class="job-title">Asistente de Producción Audiovisual</div>
+                        <div class="company-name">MediaPro · Presencial</div>
+                    </div>
+                </div>
+                <div class="job-tags">
+                    <span class="tag blue">Prácticas</span>
+                    <span class="tag">Creatividad</span>
+                </div>
+                <div class="job-details">
+                    <span><i class="fas fa-map-marker-alt"></i> Barranquilla</span>
+                    <span><i class="fas fa-clock"></i> Hace 6 días</span>
+                </div>
+                <div class="job-footer">
+                    <div class="salary">$1.200.000 <small>/ mes</small></div>
+                    <button class="btn-apply">Postularme</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>Hecho con <i class="fas fa-heart"></i> para jóvenes que buscan su primera oportunidad · EmpleaJoven 2025</p>
+    </footer>
+
+</body>
+</html>
